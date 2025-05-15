@@ -1,0 +1,606 @@
+import networkx as nx
+import matplotlib.pyplot as plt
+import os
+import json
+from datetime import datetime
+import textwrap
+
+class PathwaysOfEffectsAnalysis:
+    """
+    A tool for conducting Pathways of Effects (PoE) analysis for projects involving
+    use of machinery on land and alteration of riparian vegetation based on
+    Fisheries and Oceans Canada's framework.
+    """
+    
+    def __init__(self):
+        # Create directed graph representing the pathways of effects
+        self.graph = nx.DiGraph()
+        self.build_poe_graph()
+        
+        # Variables to store analysis data
+        self.project_info = {}
+        self.active_stressors = {}
+        self.mitigation_measures = {}
+        self.active_pathways = []
+        self.risk_scores = {}
+        self.recommendations = []
+    
+    def build_poe_graph(self):
+        """Build the complete Pathways of Effects graph structure."""
+        # Add main activity node
+        self.graph.add_node("Use of Machinery on Land / Alteration of Riparian Vegetation", 
+                           node_type="activity")
+        
+        # Add stressors (first level effects)
+        stressors = [
+            "Increased input of woody material",
+            "Altered access to surface waters",
+            "Decrease in shade",
+            "Altered external nutrient/energy inputs",
+            "Decrease in aquatic plant structure",
+            "Bank and slope instability/exposed soils",
+            "Alteration of slopes and banks",
+            "Altered local drainage patterns",
+            "Introduction of oil, grease, fuels, other deleterious substances"
+        ]
+        
+        for stressor in stressors:
+            self.graph.add_node(stressor, node_type="stressor")
+            self.graph.add_edge("Use of Machinery on Land / Alteration of Riparian Vegetation", stressor)
+        
+        # Add second level effects
+        self.add_effect("Increased input of woody material", "Decrease in baseflow*")
+        self.add_effect("Altered access to surface waters", "Decrease in baseflow*")
+        self.add_effect("Decrease in shade", "Altered water temperature")
+        self.add_effect("Altered external nutrient/energy inputs", "Altered primary productivity")
+        self.add_effect("Decrease in aquatic plant structure", "Decrease in food supply")
+        self.add_effect("Bank and slope instability/exposed soils", "Increase in erosion and runoff")
+        self.add_effect("Alteration of slopes and banks", "Altered water quality")
+        self.add_effect("Altered local drainage patterns", "Altered water quantity")
+        self.add_effect("Introduction of oil, grease, fuels, other deleterious substances", "Altered water temperature")
+        self.add_effect("Introduction of oil, grease, fuels, other deleterious substances", "Deposit of deleterious substance/sediment")
+        
+        # Add third level effects and beyond
+        self.add_effect("Decrease in baseflow*", "Altered water quantity")
+        self.add_effect("Decrease in baseflow*", "Decrease in food supply")
+        self.add_effect("Decrease in baseflow*", "Decrease in habitat areas")
+        
+        self.add_effect("Altered water temperature", "Altered water quality")
+        self.add_effect("Altered primary productivity", "Decrease in food supply")
+        self.add_effect("Increase in erosion and runoff", "Deposit of deleterious substance/sediment")
+        
+        self.add_effect("Deposit of deleterious substance/sediment", "Altered water quality")
+        self.add_effect("Deposit of deleterious substance/sediment", "Change or loss of habitat structure and cover")
+        
+        self.add_effect("Altered water quality", "Change or loss of wetted area")
+        self.add_effect("Altered water quality", "Change or loss of fish passage")
+        self.add_effect("Altered water quality", "Sedimentation of fish habitat")
+        
+        self.add_effect("Altered water quantity", "Change or loss of wetted area")
+        self.add_effect("Altered water quantity", "Decrease in food supply")
+        self.add_effect("Altered water quantity", "Change or loss of fish passage")
+        
+        self.add_effect("Decrease in food supply", "Change or loss of riparian habitat")
+        self.add_effect("Decrease in habitat areas", "Change or loss of wetted area")
+        self.add_effect("Decrease in water quality", "Change or loss of fish passage")
+        self.add_effect("Change or loss of habitat structure and cover", "Change or loss of wetted area")
+        
+        # Terminal effect nodes (endpoints)
+        endpoints = [
+            "Change or loss of wetted area",
+            "Change or loss of fish passage",
+            "Sedimentation of fish habitat",
+            "Change or loss of riparian habitat",
+            "Change or loss of habitat structure and cover",
+            "Change or loss of natural structure and cover"
+        ]
+        
+        # Final endpoint - potential impact on fish habitat
+        self.graph.add_node("Potential impact on fish habitat", node_type="endpoint")
+        
+        for node in endpoints:
+            self.graph.add_node(node, node_type="endpoint")
+            self.graph.add_edge(node, "Potential impact on fish habitat")
+    
+    def add_effect(self, cause, effect):
+        """Add an effect node and connect it to its cause."""
+        if effect not in self.graph:
+            self.graph.add_node(effect, node_type="effect")
+        self.graph.add_edge(cause, effect)
+    
+    def collect_project_info(self):
+        """Collect basic information about the project."""
+        print("\n===== PROJECT INFORMATION =====")
+        project_name = input("Project name: ")
+        project_location = input("Project location: ")
+        project_description = input("Brief project description: ")
+        assessment_date = datetime.now().strftime("%Y-%m-%d")
+        assessor_name = input("Assessor name: ")
+        
+        self.project_info = {
+            "name": project_name,
+            "location": project_location,
+            "description": project_description,
+            "date": assessment_date,
+            "assessor": assessor_name
+        }
+        
+        print("\nProject information recorded.")
+    
+    def assess_stressors(self):
+        """Assess which stressors are applicable to the project."""
+        print("\n===== STRESSOR ASSESSMENT =====")
+        print("For each potential stressor, indicate if it applies to your project.")
+        
+        stressors = [n for n, attr in self.graph.nodes(data=True) 
+                    if attr.get('node_type') == 'stressor']
+        
+        self.active_stressors = {}
+        for stressor in stressors:
+            print(f"\n{stressor}")
+            response = input("Is this stressor present in your project? (yes/no): ").strip().lower()
+            is_active = response == 'yes' or response == 'y'
+            self.active_stressors[stressor] = is_active
+            
+            if is_active:
+                # Ask for additional details if stressor is present
+                magnitude = self.get_valid_input(
+                    f"  Magnitude of {stressor}? (low/medium/high): ",
+                    ["low", "medium", "high"]
+                )
+                
+                duration = self.get_valid_input(
+                    f"  Duration of {stressor}? (temporary/permanent): ",
+                    ["temporary", "permanent"]
+                )
+                
+                certainty = self.get_valid_input(
+                    f"  Certainty of occurrence? (possible/likely/certain): ",
+                    ["possible", "likely", "certain"]
+                )
+                
+                self.active_stressors[f"{stressor}_magnitude"] = magnitude
+                self.active_stressors[f"{stressor}_duration"] = duration
+                self.active_stressors[f"{stressor}_certainty"] = certainty
+                
+                # Ask for details about the stressor
+                details = input(f"  Additional details about this stressor (optional): ")
+                if details:
+                    self.active_stressors[f"{stressor}_details"] = details
+    
+    def get_valid_input(self, prompt, valid_options):
+        """Get user input and validate it against a list of valid options."""
+        while True:
+            response = input(prompt).strip().lower()
+            if response in valid_options:
+                return response
+            else:
+                print(f"Invalid input. Please enter one of: {', '.join(valid_options)}")
+    
+    def identify_mitigation_measures(self):
+        """Collect mitigation measures for active stressors."""
+        print("\n===== MITIGATION MEASURES =====")
+        print("For each active stressor, please specify mitigation measures:")
+        
+        self.mitigation_measures = {}
+        for stressor, is_active in self.active_stressors.items():
+            if is_active and "_" not in stressor:
+                print(f"\n{stressor}")
+                measures = input("Describe mitigation measures: ")
+                
+                effectiveness = self.get_valid_input(
+                    "Expected effectiveness of measures? (low/medium/high): ",
+                    ["low", "medium", "high"]
+                )
+                
+                implementation = self.get_valid_input(
+                    "Likelihood of successful implementation? (low/medium/high): ",
+                    ["low", "medium", "high"]
+                )
+                
+                self.mitigation_measures[stressor] = {
+                    "measures": measures,
+                    "effectiveness": effectiveness,
+                    "implementation": implementation
+                }
+    
+    def trace_active_pathways(self):
+        """Trace pathways from active stressors to endpoints."""
+        self.active_pathways = []
+        
+        for stressor, is_active in self.active_stressors.items():
+            if is_active and "_" not in stressor:
+                # Get all simple paths from this stressor to the final endpoint
+                try:
+                    paths = list(nx.all_simple_paths(
+                        self.graph, 
+                        stressor, 
+                        "Potential impact on fish habitat"
+                    ))
+                    
+                    for path in paths:
+                        # Add stressor details to each path
+                        magnitude = self.active_stressors.get(f"{stressor}_magnitude", "unknown")
+                        duration = self.active_stressors.get(f"{stressor}_duration", "unknown")
+                        certainty = self.active_stressors.get(f"{stressor}_certainty", "unknown")
+                        
+                        self.active_pathways.append({
+                            "path": path,
+                            "stressor": stressor,
+                            "magnitude": magnitude,
+                            "duration": duration,
+                            "certainty": certainty
+                        })
+                except nx.NetworkXNoPath:
+                    print(f"Warning: No path found from {stressor} to endpoints")
+        
+        print(f"\nIdentified {len(self.active_pathways)} potential effect pathways.")
+    
+    def calculate_risk_scores(self):
+        """Calculate risk scores for each endpoint based on active pathways and mitigation."""
+        # Initialize scores for all endpoints
+        self.risk_scores = {
+            node: 0 for node, attr in self.graph.nodes(data=True) 
+            if attr.get('node_type') == 'endpoint' and node != "Potential impact on fish habitat"
+        }
+        
+        # Scoring factors
+        magnitude_scores = {"low": 1, "medium": 2, "high": 3, "unknown": 2}
+        duration_scores = {"temporary": 1, "permanent": 3, "unknown": 2}
+        certainty_scores = {"possible": 0.7, "likely": 0.85, "certain": 1.0, "unknown": 0.85}
+        
+        effectiveness_scores = {"low": 0.8, "medium": 0.5, "high": 0.2, "unknown": 0.8}
+        implementation_scores = {"low": 0.8, "medium": 0.5, "high": 0.2, "unknown": 0.5}
+        
+        for path_info in self.active_pathways:
+            path = path_info["path"]
+            stressor = path_info["stressor"]
+            
+            # Find the endpoint in this path
+            endpoint = None
+            for node in path:
+                if self.graph.nodes[node].get('node_type') == 'endpoint' and node != "Potential impact on fish habitat":
+                    endpoint = node
+                    
+                    # Calculate base score from magnitude, duration, and certainty
+                    magnitude_score = magnitude_scores[path_info["magnitude"]]
+                    duration_score = duration_scores[path_info["duration"]]
+                    certainty_score = certainty_scores[path_info["certainty"]]
+                    
+                    base_score = magnitude_score * duration_score * certainty_score
+                    
+                    # Apply mitigation factor if available
+                    mitigation_factor = 1.0
+                    if stressor in self.mitigation_measures:
+                        mitigation = self.mitigation_measures[stressor]
+                        effectiveness = mitigation["effectiveness"]
+                        implementation = mitigation["implementation"]
+                        
+                        effectiveness_factor = effectiveness_scores.get(effectiveness, 0.8)
+                        implementation_factor = implementation_scores.get(implementation, 0.5)
+                        
+                        # Combined mitigation factor
+                        mitigation_factor = effectiveness_factor * implementation_factor
+                    
+                    # Calculate final score and add to endpoint
+                    final_score = base_score * mitigation_factor
+                    self.risk_scores[endpoint] += final_score
+        
+        # Round scores to one decimal place
+        self.risk_scores = {k: round(v, 1) for k, v in self.risk_scores.items()}
+        
+        print("\n===== RISK ASSESSMENT RESULTS =====")
+        for endpoint, score in self.risk_scores.items():
+            risk_level = self.get_risk_level(score)
+            print(f"{endpoint}: {score} ({risk_level} RISK)")
+    
+    def get_risk_level(self, score):
+        """Convert a numerical risk score to a risk level category."""
+        if score > 5:
+            return "HIGH"
+        elif score > 2:
+            return "MEDIUM"
+        elif score > 0:
+            return "LOW"
+        else:
+            return "NEGLIGIBLE"
+    
+    def generate_recommendations(self):
+        """Generate recommendations based on risk scores."""
+        self.recommendations = []
+        
+        # Sort endpoints by risk score (highest first)
+        sorted_endpoints = sorted(self.risk_scores.items(), key=lambda x: x[1], reverse=True)
+        
+        # Endpoint-specific recommendations
+        for endpoint, score in sorted_endpoints:
+            if score > 5:
+                self.recommendations.append(f"HIGH RISK to {endpoint}: Consider project redesign or significant additional mitigation.")
+            elif score > 2:
+                self.recommendations.append(f"MEDIUM RISK to {endpoint}: Implement robust mitigation measures and monitoring.")
+            elif score > 0:
+                self.recommendations.append(f"LOW RISK to {endpoint}: Standard mitigation measures recommended.")
+        
+        # Add general recommendations based on active stressors
+        general_recs = []
+        
+        if any(score > 2 for score in self.risk_scores.values()):
+            general_recs.append("General Recommendations:")
+            
+            # Stressor-specific recommendations
+            for stressor, is_active in self.active_stressors.items():
+                if is_active and "_" not in stressor:
+                    if "woody material" in stressor:
+                        general_recs.append("- Minimize removal of woody debris and install replacement structures if necessary")
+                    
+                    if "shade" in stressor:
+                        general_recs.append("- Maintain or restore riparian vegetation to provide shade")
+                    
+                    if "bank" in stressor or "slope" in stressor or "erosion" in stressor:
+                        general_recs.append("- Implement comprehensive erosion and sediment control plan")
+                        general_recs.append("- Stabilize banks and slopes using bioengineering techniques")
+                    
+                    if "oil" in stressor or "grease" in stressor or "fuel" in stressor:
+                        general_recs.append("- Implement spill prevention and response measures")
+                        general_recs.append("- Conduct equipment maintenance away from water")
+                    
+                    if "drainage" in stressor:
+                        general_recs.append("- Maintain natural drainage patterns or implement proper stormwater management")
+            
+            # Standard recommendations
+            general_recs.append("- Consider timing windows to avoid sensitive fish life stages")
+            general_recs.append("- Minimize riparian vegetation removal")
+            general_recs.append("- Restore disturbed areas promptly")
+            general_recs.append("- Monitor effectiveness of mitigation measures")
+        
+        # Add general recommendations if any were generated
+        if general_recs:
+            self.recommendations.extend(general_recs)
+        
+        print("\n===== RECOMMENDATIONS =====")
+        for recommendation in self.recommendations:
+            print(recommendation)
+    
+    def visualize_pathways(self):
+        """Visualize the active pathways in the effects graph."""
+        try:
+            # Check if we have any active pathways to visualize
+            if not self.active_pathways:
+                print("No active pathways to visualize.")
+                return
+            
+            # Create a subgraph containing only active pathways
+            active_nodes = set()
+            for path_info in self.active_pathways:
+                active_nodes.update(path_info["path"])
+            
+            subgraph = self.graph.subgraph(active_nodes)
+            
+            # Set up the plot
+            plt.figure(figsize=(14, 10))
+            
+            # Use hierarchical layout if possible, otherwise fall back to spring layout
+            try:
+                pos = nx.nx_agraph.graphviz_layout(subgraph, prog='dot', args='-Grankdir=LR')
+            except:
+                pos = nx.spring_layout(subgraph, seed=42)
+            
+            # Color nodes by type
+            node_colors = []
+            for node in subgraph.nodes():
+                node_type = subgraph.nodes[node].get('node_type', '')
+                if node_type == 'stressor':
+                    node_colors.append('lightcoral')
+                elif node_type == 'effect':
+                    node_colors.append('lightskyblue')
+                elif node_type == 'endpoint':
+                    node_colors.append('lightgreen')
+                else:
+                    node_colors.append('lightgray')
+            
+            # Draw nodes
+            nx.draw_networkx_nodes(subgraph, pos, node_size=2000, node_color=node_colors, alpha=0.8)
+            
+            # Create wrapped labels for better display
+            labels = {}
+            for node in subgraph.nodes():
+                if len(node) > 20:
+                    labels[node] = '\n'.join(textwrap.wrap(node, width=20))
+                else:
+                    labels[node] = node
+                    
+            nx.draw_networkx_labels(subgraph, pos, labels=labels, font_size=8)
+            
+            # Draw edges
+            nx.draw_networkx_edges(subgraph, pos, arrows=True, arrowsize=20)
+            
+            plt.title("Active Pathways of Effects", fontsize=16)
+            plt.axis("off")
+            
+            # Create output directory if it doesn't exist
+            os.makedirs("output", exist_ok=True)
+            
+            # Save the figure
+            output_file = f"output/{self.project_info['name'].replace(' ', '_')}_pathways.png"
+            plt.savefig(output_file, dpi=300, bbox_inches="tight")
+            plt.close()
+            
+            print(f"\nPathways visualization saved as '{output_file}'")
+        except Exception as e:
+            print(f"Error generating visualization: {e}")
+            print("Continuing with analysis...")
+    
+    def generate_report(self):
+        """Generate a comprehensive report of the analysis."""
+        # Create output directory if it doesn't exist
+        os.makedirs("output", exist_ok=True)
+        
+        # Create report filename
+        report_file = f"output/{self.project_info['name'].replace(' ', '_')}_report.txt"
+        
+        report = []
+        
+        # Project information
+        report.append("# PATHWAYS OF EFFECTS ANALYSIS REPORT")
+        report.append(f"\n## PROJECT INFORMATION")
+        report.append(f"Project Name: {self.project_info['name']}")
+        report.append(f"Location: {self.project_info['location']}")
+        report.append(f"Description: {self.project_info['description']}")
+        report.append(f"Assessment Date: {self.project_info['date']}")
+        report.append(f"Assessor: {self.project_info['assessor']}")
+        
+        # Active stressors
+        report.append("\n## IDENTIFIED STRESSORS")
+        for stressor, is_active in self.active_stressors.items():
+            if is_active and "_" not in stressor:
+                magnitude = self.active_stressors.get(f"{stressor}_magnitude", "unknown")
+                duration = self.active_stressors.get(f"{stressor}_duration", "unknown")
+                certainty = self.active_stressors.get(f"{stressor}_certainty", "unknown")
+                details = self.active_stressors.get(f"{stressor}_details", "")
+                
+                report.append(f"- {stressor}")
+                report.append(f"  - Magnitude: {magnitude}")
+                report.append(f"  - Duration: {duration}")
+                report.append(f"  - Certainty: {certainty}")
+                if details:
+                    report.append(f"  - Details: {details}")
+        
+        # Mitigation measures
+        report.append("\n## MITIGATION MEASURES")
+        for stressor, info in self.mitigation_measures.items():
+            report.append(f"- {stressor}:")
+            report.append(f"  - Measures: {info['measures']}")
+            report.append(f"  - Expected Effectiveness: {info['effectiveness']}")
+            report.append(f"  - Implementation Likelihood: {info['implementation']}")
+        
+        # Risk assessment
+        report.append("\n## RISK ASSESSMENT")
+        for endpoint, score in self.risk_scores.items():
+            risk_level = self.get_risk_level(score)
+            report.append(f"- {endpoint}: {score} ({risk_level} RISK)")
+        
+        # Recommendations
+        report.append("\n## RECOMMENDATIONS")
+        for recommendation in self.recommendations:
+            report.append(f"- {recommendation}")
+        
+        # Final notes
+        report.append("\n## NOTES")
+        report.append("This analysis is based on the Fisheries and Oceans Canada Pathways of Effects framework.")
+        report.append("The results should be interpreted by qualified professionals familiar with aquatic ecosystems.")
+        
+        # Save report to file
+        with open(report_file, "w") as f:
+            f.write("\n".join(report))
+        
+        print(f"\nDetailed report saved to '{report_file}'")
+    
+    def save_project_data(self):
+        """Save all project data to a JSON file for future reference."""
+        os.makedirs("output", exist_ok=True)
+        data_file = f"output/{self.project_info['name'].replace(' ', '_')}_data.json"
+        
+        # Prepare data for saving
+        project_data = {
+            "project_info": self.project_info,
+            "active_stressors": self.active_stressors,
+            "mitigation_measures": self.mitigation_measures,
+            "risk_scores": self.risk_scores,
+            "recommendations": self.recommendations
+        }
+        
+        # Save to JSON file
+        with open(data_file, "w") as f:
+            json.dump(project_data, f, indent=2)
+        
+        print(f"\nProject data saved to '{data_file}'")
+    
+    def load_project_data(self, filename):
+        """Load project data from a JSON file."""
+        try:
+            with open(filename, "r") as f:
+                project_data = json.load(f)
+            
+            self.project_info = project_data.get("project_info", {})
+            self.active_stressors = project_data.get("active_stressors", {})
+            self.mitigation_measures = project_data.get("mitigation_measures", {})
+            self.risk_scores = project_data.get("risk_scores", {})
+            self.recommendations = project_data.get("recommendations", [])
+            
+            print(f"Project data loaded from '{filename}'")
+            return True
+        except Exception as e:
+            print(f"Error loading project data: {e}")
+            return False
+    
+    def run_analysis(self):
+        """Run the complete Pathways of Effects Analysis workflow."""
+        print("======================================================")
+        print("  PATHWAYS OF EFFECTS ANALYSIS TOOL")
+        print("  Based on DFO's 'Use of Machinery on Land / Alteration")
+        print("  of Riparian Vegetation' Pathways of Effects diagram")
+        print("======================================================")
+        
+        # Ask if user wants to load existing data or start new assessment
+        load_option = input("Do you want to: (1) Start new assessment or (2) Load existing data? Enter 1 or 2: ")
+        
+        if load_option == "2":
+            filename = input("Enter the path to the project data file: ")
+            if self.load_project_data(filename):
+                # Skip to results if data loaded successfully
+                self.visualize_pathways()
+                self.generate_report()
+                return
+        
+        # Step 1: Collect project information
+        self.collect_project_info()
+        
+        # Step 2: Assess applicable stressors
+        self.assess_stressors()
+        
+        # Step 3: Identify mitigation measures
+        self.identify_mitigation_measures()
+        
+        # Step 4: Trace active pathways
+        self.trace_active_pathways()
+        
+        # Step 5: Calculate risk scores
+        self.calculate_risk_scores()
+        
+        # Step 6: Generate recommendations
+        self.generate_recommendations()
+        
+        # Step 7: Visualize pathways
+        visualize = input("\nGenerate visualization of active pathways? (yes/no): ").strip().lower()
+        if visualize == 'yes' or visualize == 'y':
+            self.visualize_pathways()
+        
+        # Step 8: Generate report
+        self.generate_report()
+        
+        # Step 9: Save project data
+        save_data = input("\nSave project data for future reference? (yes/no): ").strip().lower()
+        if save_data == 'yes' or save_data == 'y':
+            self.save_project_data()
+
+
+def main():
+    """Main function to run the PoE analysis tool."""
+    try:
+        analysis = PathwaysOfEffectsAnalysis()
+        analysis.run_analysis()
+        
+        print("\n======================================================")
+        print("  ANALYSIS COMPLETE")
+        print("======================================================")
+        
+    except KeyboardInterrupt:
+        print("\nAnalysis canceled by user.")
+    except Exception as e:
+        print(f"\nAn error occurred: {e}")
+        import traceback
+        traceback.print_exc()
+
+
+if __name__ == "__main__":
+    main()
