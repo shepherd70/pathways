@@ -1,6 +1,0 @@
-- Conduct equipment maintenance away from water
-- Maintain all machinery on site in a clean condition and free of fluid leaks
-- Wash, refuel and service machinery in such a way as to prevent any deleterious substances from entering a water body
-- Store fuel and other materials for the machinery in such a way as to prevent any deleterious substances from entering a water body
-- Dispose of all waste materials on land in a designated area away from the ordinary high water mark of any water body
-- Implement a spill response plan to address potential leaks or spills of deleterious substances

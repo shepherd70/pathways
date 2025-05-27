@@ -34,66 +34,107 @@ class PathwaysOfEffectsAnalysis:
         
         # Add stressors (first level effects)
         stressors = [
-            "Increased input of woody material",
-            "Altered groundwater flows to surface waters",
-            "Decrease in shade",
-            "Altered external nutrient/energy inputs",
-            "Decrease in aquatic organic structure",
-            "Bank and slope instability and exposed soils",
-            "Alteration of slopes and banks",
-            "Altered land drainage patterns",
-            "Introduction of oil, grease, fuels, other deleterious substances"
+            "Increased input of woody material", #1
+            "Altered groundwater flows to surface waters", #2
+            "Decrease in shade", #3
+            "Altered external nutrient/energy inputs", #4
+            "Decrease in aquatic organic structure", #5
+            "Bank and slope instability and exposed soils", #6
+            "Alteration of slopes and banks", #7
+            "Altered land drainage patterns", #8
+            "Introduction of oil, grease, fuels, other deleterious substances" #9
+        ]
+
+        stressors_machinery_in_water = [
+            "Trampling of less motile species and life stages", #10
+            "Trampling of aquatic vegetation", #11
+            "Substrate compaction", #12
+            "Introduction of oil, grease, fuels, other deleterious substances", #9
+            "Substrate disturbance" #13
         ]
         
         for stressor in stressors:
             self.graph.add_node(stressor, node_type="stressor")
             self.graph.add_edge("Use of Machinery on Land / Alteration of Riparian Vegetation", stressor)
         
-        # Add second level effects
-        self.add_effect("Increased input of woody material", "Decrease in baseflow*")
-        self.add_effect("Altered groundwater flows to surface waters", "Decrease in baseflow*")
-        self.add_effect("Decrease in shade", "Altered water temperature")
-        self.add_effect("Altered external nutrient/energy inputs", "Altered primary productivity")
-        self.add_effect("Decrease in aquatic organic structure", "Decrease in food supply")
-        self.add_effect("Bank and slope instability and exposed soils", "Increase in erosion and runoff")
-        self.add_effect("Alteration of slopes and banks", "Altered water quality")
-        self.add_effect("Altered land drainage patterns", "Altered water quantity")
-        self.add_effect("Introduction of oil, grease, fuels, other deleterious substances", "Altered water temperature")
-        self.add_effect("Introduction of oil, grease, fuels, other deleterious substances", "Deposit of deleterious substance/sediment")
-        
-        # Add third level effects and beyond
-        self.add_effect("Decrease in baseflow*", "Altered water quantity")
-        self.add_effect("Decrease in baseflow*", "Decrease in food supply")
-        self.add_effect("Decrease in baseflow*", "Decrease in habitat areas")
-        
-        self.add_effect("Altered water temperature", "Altered water quality")
-        self.add_effect("Altered primary productivity", "Decrease in food supply")
-        self.add_effect("Increase in erosion and runoff", "Deposit of deleterious substance/sediment")
-        
-        self.add_effect("Deposit of deleterious substance/sediment", "Altered water quality")
-        self.add_effect("Deposit of deleterious substance/sediment", "Change or loss of habitat structure and cover")
-        
-        self.add_effect("Altered water quality", "Change or loss of wetted area")
-        self.add_effect("Altered water quality", "Change or loss of fish passage")
-        self.add_effect("Altered water quality", "Sedimentation of fish habitat")
-        
-        self.add_effect("Altered water quantity", "Change or loss of wetted area")
-        self.add_effect("Altered water quantity", "Decrease in food supply")
-        self.add_effect("Altered water quantity", "Change or loss of fish passage")
-        
-        self.add_effect("Decrease in food supply", "Change or loss of riparian habitat")
-        self.add_effect("Decrease in habitat areas", "Change or loss of wetted area")
-        self.add_effect("Decrease in water quality", "Change or loss of fish passage")
-        self.add_effect("Change or loss of habitat structure and cover", "Change or loss of wetted area")
-        
+        # 1. Increased input of woody material
+        self.add_effect("Increased input of woody material", "See other Pathway")
+
+        # 2. Altered groundwater flows to surface waters
+        self.add_effect("Altered groundwater flows to surface waters", "Decrease in baseflow") # 2.1
+        #   2.1 Decrease in baseflow
+        self.add_effect("Decrease in baseflow*", "Altered water quantity") # Effect end point
+        self.add_effect("Decrease in baseflow*", "Decrease in food supply") # Effect end point
+        self.add_effect("Decrease in baseflow*", "Altered water temperature") # Effect end point
+        self.add_effect("Decrease in baseflow*", "Decrease in habitat access") # 2.1.1
+        self.add_effect("Decrease in baseflow*", "Change or loss of wetted area") # Pressure End Point
+        #       2.1.1 Decrease in habitat access
+        self.add_effect("Decrease in habitat access", "Change or loss of fish passage") # Pressure End Point
+
+        # 3. Decrease in shade
+        self.add_effect("Decrease in shade", "Altered water temperature") # Effect end point
+
+        # 4. Altered external nutrients/energy inputs
+        self.add_effect("Altered external nutrient/energy inputs", "Altered primary productivity") #4.1
+        #   4.1 Altered primary productivity
+        self.add_effect("Altered primary productivity", "Decrease in food supply") # Effect end point
+
+        # 5. Decrease of aquatic organic structure
+        self.add_effect("Decrease of aquatic organic structure", "Change or loss of habitat structure and cover") # Pressure end point
+
+        # 6. Bank and slope instability and exposed soils
+        self.add_effect("Bank and slope instability and exposed soils", "Increase in erosion and runoff") #6.1
+        #   6.1 Increase in erosion and runoff
+        self.add_effect("Increase in eroson and runoff", "Deposit of deleterious substances/sediment") # 6.1.1 and 6.1.2
+        #       6.1.1 Deposit of deleterious substances/sediment
+        self.add_effect("Deposit of deleterious substances/sediment", "Sedimentation of fish habitat") # Pressure End Point
+        #       6.1.2 Deposit of deleterious substances/sediment
+        self.add_effect("Deposit of deleterious substances/sediment", "Decrease in water quality") # 6.1.2.1
+        #           6.1.2.1 Decrease in water quality
+        self.add_effect("Decrease in water quality", "Sedimentation of fish habitat") # Pressure End Point
+
+        # 7. Alteration of slopes and banks
+        #   7.1 Alteration of slopes and banks
+        self.add_effect("Alteration of slopes and banks", "Bank and slope instability and exposed soils") # 6
+        #   7.2 Alteration of slopes and banks
+        self.add_effect("Alteration of slopes and banks", "Decrease in water quality") # 6.1.2.1
+        #   7.3 Alteration of slopes and banks
+        self.add_effect("Alteration of slopes and banks", "Change or loss of habitat structure and cover") # Pressure end point
+
+        # 8. Alteration of land drainage patterns
+        #   8.1 Alteration of slopes and banks
+        self.add_effect("Alteration of slopes and banks", "Bank and slope instability and exposed soils") # 6
+        #   8.2 Alteration of slopes amd banks
+        self.add_effect("Alteration of slopes and banks", "Altered water quantity") # Effect end point
+        #   8.3 Altered water temperature
+        self.add_effect("Alteration of slopes and banks", "Altered water temperature") # Effect end point
+
+        # 9. Introduction of oil, grease, fuels, other deleterious substances
+        self.add_effect("Introduction of oil, grease, fuels, other deleterious substances", "Deposit of deleterious substances/sediment") # 6.1.1 and 6.1.2
+
+        # 10. Trampling of less motile species and life stages
+        self.add_effect("Trampling of less motile species and life stages", "Sublethal effects and/or mortality") # Pressure end point
+
+        # 11. Trampling of aquatic vegeation
+        self.add_effect("Trampling of aquatic vegeation", "Change or loss of habitat structure and cover") # Pressure end point
+
+        # 12. Substrate compaction
+        #   12.1 Substrate compaction
+        self.add_effect("Substrate compaction", "Loss of interstatial space") # 12.1.1 - 12.1.3
+        #       12.1.1 Loss of interstatial space
+        self.add_effect("Loss of interstatial space", "Sublethal effects and/or mortality") # Pressure end point
+        #       12.1.2 Loss of interstatial space
+        self.add_effect("Loss of interstatial space", "Change or loss of habitat structure and cover") # Pressure end point
+        #       12.1.3 Loss of interstatial space
+        self.add_effect("Loss of interstatial space", "Decrease in food supply") # Effect end point
+
         # Terminal effect nodes (endpoints)
         endpoints = [
             "Change or loss of wetted area",
             "Change or loss of fish passage",
             "Sedimentation of fish habitat",
             "Change or loss of riparian habitat",
-            "Change or loss of habitat structure and cover",
-            "Change or loss of natural structure and cover"
+            "Change or loss of habitat structure and cover"
         ]
         
         # Final endpoint - potential impact on fish habitat
@@ -120,7 +161,7 @@ class PathwaysOfEffectsAnalysis:
         
         self.project_info = {
             "name": project_name,
-            "location": project_location,
+            "location": project_location,Change or loss of habitat structure and cover
             "description": project_description,
             "date": assessment_date,
             "assessor": assessor_name
@@ -177,15 +218,15 @@ class PathwaysOfEffectsAnalysis:
                 return response
             else:
                 print(f"Invalid input. Please enter one of: {', '.join(valid_options)}")
-    
-    def load_mitigation_text(stressor_key):
-        file_path = f"C:\\Users\\sheph\\OneDrive\\Documents\\GitHub\\pathways\\mitigation_texts\\{stressor_key}.txt"
+        
+    def load_mitigation_text(delf, stressor_key):
+        file_path = f"mitigation_texts/{stressor_key}.txt"
         try:
             with open(file_path, 'r') as f:
                 return f.read()
         except FileNotFoundError:
-            return "No mitigation text available for this stressor."
-    
+            return "No mitigation text available for this stressor."    
+        
     def identify_mitigation_measures(self):
         """Collect mitigation measures for active stressors."""
         print("\n===== MITIGATION MEASURES =====")
@@ -196,7 +237,7 @@ class PathwaysOfEffectsAnalysis:
             if is_active and "_" not in stressor:
                 print(f"\n{stressor}")
                 # Load and display the mitigation text
-                mitigation_text = load_mitigation_text(stressor.replace(" ", "_").lower())
+                mitigation_text = self.load_mitigation_text(stressor.replace(" ", "_").lower())
                 print(mitigation_text)
                 # Proceed to ask for user input as before
     
@@ -300,14 +341,6 @@ class PathwaysOfEffectsAnalysis:
             return "LOW"
         else:
             return "NEGLIGIBLE"
-    
-    def load_mitigation_text(stressor_key):
-        file_path = f"mitigation_texts/{stressor_key}.txt"
-        try:
-            with open(file_path, 'r') as f:
-                return f.read()
-        except FileNotFoundError:
-            return "No mitigation text available for this stressor."
     
     def generate_recommendations(self):
         """Generate recommendations based on risk scores."""
