@@ -1,0 +1,51 @@
+# PATHWAYS OF EFFECTS ANALYSIS REPORT
+
+## PROJECT INFORMATION
+Project Name: A
+Location: B
+Description: C
+Assessment Date: 2025-05-26
+Assessor: Me
+
+## IDENTIFIED STRESSORS
+- Increased input of woody material
+  - Magnitude: low
+  - Duration: temporary
+  - Certainty: possible
+- Altered groundwater flows to surface waters
+  - Magnitude: medium
+  - Duration: permanent
+  - Certainty: possible
+
+## MITIGATION MEASURES
+- Increased input of woody material:
+  - Measures: blah
+  - Expected Effectiveness: medium
+  - Implementation Likelihood: low
+- Altered groundwater flows to surface waters:
+  - Measures: hh
+  - Expected Effectiveness: low
+  - Implementation Likelihood: low
+
+## RISK ASSESSMENT
+- Change or loss of habitat structure and cover: 0 (NEGLIGIBLE RISK)
+- Change or loss of wetted area: 5.9 (HIGH RISK)
+- Change or loss of fish passage: 3.0 (MEDIUM RISK)
+- Sedimentation of fish habitat: 0 (NEGLIGIBLE RISK)
+- Change or loss of riparian habitat: 5.9 (HIGH RISK)
+- Change or loss of natural structure and cover: 0 (NEGLIGIBLE RISK)
+
+## RECOMMENDATIONS
+- HIGH RISK to Change or loss of wetted area: Consider project redesign or significant additional mitigation.
+- HIGH RISK to Change or loss of riparian habitat: Consider project redesign or significant additional mitigation.
+- MEDIUM RISK to Change or loss of fish passage: Implement robust mitigation measures and monitoring.
+- General Recommendations:
+- - Minimize removal of woody debris and install replacement structures if necessary
+- - Consider timing windows to avoid sensitive fish life stages
+- - Minimize riparian vegetation removal
+- - Restore disturbed areas promptly
+- - Monitor effectiveness of mitigation measures
+
+## NOTES
+This analysis is based on the Fisheries and Oceans Canada Pathways of Effects framework.
+The results should be interpreted by qualified professionals familiar with aquatic ecosystems.

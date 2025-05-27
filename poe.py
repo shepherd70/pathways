@@ -22,6 +22,7 @@ class PathwaysOfEffectsAnalysis:
         self.active_stressors = {}
         self.mitigation_measures = {}
         self.active_pathways = []
+        
         self.risk_scores = {}
         self.recommendations = []
     
@@ -34,13 +35,13 @@ class PathwaysOfEffectsAnalysis:
         # Add stressors (first level effects)
         stressors = [
             "Increased input of woody material",
-            "Altered access to surface waters",
+            "Altered groundwater flows to surface waters",
             "Decrease in shade",
             "Altered external nutrient/energy inputs",
-            "Decrease in aquatic plant structure",
-            "Bank and slope instability/exposed soils",
+            "Decrease in aquatic organic structure",
+            "Bank and slope instability and exposed soils",
             "Alteration of slopes and banks",
-            "Altered local drainage patterns",
+            "Altered land drainage patterns",
             "Introduction of oil, grease, fuels, other deleterious substances"
         ]
         
@@ -50,13 +51,13 @@ class PathwaysOfEffectsAnalysis:
         
         # Add second level effects
         self.add_effect("Increased input of woody material", "Decrease in baseflow*")
-        self.add_effect("Altered access to surface waters", "Decrease in baseflow*")
+        self.add_effect("Altered groundwater flows to surface waters", "Decrease in baseflow*")
         self.add_effect("Decrease in shade", "Altered water temperature")
         self.add_effect("Altered external nutrient/energy inputs", "Altered primary productivity")
-        self.add_effect("Decrease in aquatic plant structure", "Decrease in food supply")
-        self.add_effect("Bank and slope instability/exposed soils", "Increase in erosion and runoff")
+        self.add_effect("Decrease in aquatic organic structure", "Decrease in food supply")
+        self.add_effect("Bank and slope instability and exposed soils", "Increase in erosion and runoff")
         self.add_effect("Alteration of slopes and banks", "Altered water quality")
-        self.add_effect("Altered local drainage patterns", "Altered water quantity")
+        self.add_effect("Altered land drainage patterns", "Altered water quantity")
         self.add_effect("Introduction of oil, grease, fuels, other deleterious substances", "Altered water temperature")
         self.add_effect("Introduction of oil, grease, fuels, other deleterious substances", "Deposit of deleterious substance/sediment")
         
@@ -177,6 +178,14 @@ class PathwaysOfEffectsAnalysis:
             else:
                 print(f"Invalid input. Please enter one of: {', '.join(valid_options)}")
     
+    def load_mitigation_text(stressor_key):
+        file_path = f"C:\\Users\\sheph\\OneDrive\\Documents\\GitHub\\pathways\\mitigation_texts\\{stressor_key}.txt"
+        try:
+            with open(file_path, 'r') as f:
+                return f.read()
+        except FileNotFoundError:
+            return "No mitigation text available for this stressor."
+    
     def identify_mitigation_measures(self):
         """Collect mitigation measures for active stressors."""
         print("\n===== MITIGATION MEASURES =====")
@@ -186,23 +195,10 @@ class PathwaysOfEffectsAnalysis:
         for stressor, is_active in self.active_stressors.items():
             if is_active and "_" not in stressor:
                 print(f"\n{stressor}")
-                measures = input("Describe mitigation measures: ")
-                
-                effectiveness = self.get_valid_input(
-                    "Expected effectiveness of measures? (low/medium/high): ",
-                    ["low", "medium", "high"]
-                )
-                
-                implementation = self.get_valid_input(
-                    "Likelihood of successful implementation? (low/medium/high): ",
-                    ["low", "medium", "high"]
-                )
-                
-                self.mitigation_measures[stressor] = {
-                    "measures": measures,
-                    "effectiveness": effectiveness,
-                    "implementation": implementation
-                }
+                # Load and display the mitigation text
+                mitigation_text = load_mitigation_text(stressor.replace(" ", "_").lower())
+                print(mitigation_text)
+                # Proceed to ask for user input as before
     
     def trace_active_pathways(self):
         """Trace pathways from active stressors to endpoints."""
@@ -305,6 +301,14 @@ class PathwaysOfEffectsAnalysis:
         else:
             return "NEGLIGIBLE"
     
+    def load_mitigation_text(stressor_key):
+        file_path = f"mitigation_texts/{stressor_key}.txt"
+        try:
+            with open(file_path, 'r') as f:
+                return f.read()
+        except FileNotFoundError:
+            return "No mitigation text available for this stressor."
+    
     def generate_recommendations(self):
         """Generate recommendations based on risk scores."""
         self.recommendations = []
@@ -341,8 +345,12 @@ class PathwaysOfEffectsAnalysis:
                         general_recs.append("- Stabilize banks and slopes using bioengineering techniques")
                     
                     if "oil" in stressor or "grease" in stressor or "fuel" in stressor:
-                        general_recs.append("- Implement spill prevention and response measures")
                         general_recs.append("- Conduct equipment maintenance away from water")
+                        general_recs.append("- Maintain all machinery on site in a clean condition and free of fluid leaks")
+                        general_recs.append("- Wash, refuel and service machinery in such a way as to prevent any deleterious substances from entering a water body")
+                        general_recs.append("- Store fuel and other materials for the machinery in such a way as to prevent any deleterious substances from entering a water body")
+                        general_recs.append("- Dispose of all waste materials on land in a designated area away from the ordinary high water mark of any water body")
+                        general_recs.append("- Implement a spill response plan to address potential leaks or spills of deleterious substances")
                     
                     if "drainage" in stressor:
                         general_recs.append("- Maintain natural drainage patterns or implement proper stormwater management")
