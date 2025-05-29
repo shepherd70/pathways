@@ -34,6 +34,7 @@ class PathwaysOfEffectsAnalysis:
         
         # Add stressors (first level effects)
         stressors = [
+            # Use of machinery on land/alteration of riparian vegetation stressors
             "Increased input of woody material", #1
             "Altered groundwater flows to surface waters", #2
             "Decrease in shade", #3
@@ -42,17 +43,42 @@ class PathwaysOfEffectsAnalysis:
             "Bank and slope instability and exposed soils", #6
             "Alteration of slopes and banks", #7
             "Altered land drainage patterns", #8
-            "Introduction of oil, grease, fuels, other deleterious substances" #9
-        ]
-
-        stressors_machinery_in_water = [
+            "Introduction of oil, grease, fuels, other deleterious substances" #9  
+            
+            # Use of machinery in water stressors
             "Trampling of less motile species and life stages", #10
             "Trampling of aquatic vegetation", #11
             "Substrate compaction", #12
-            "Introduction of oil, grease, fuels, other deleterious substances", #9
-            "Substrate disturbance" #13
-        ]
+            "Introduction of oil, grease, fuels, other deleterious substances", #9 Pathway mismatch between POE diagrams
+            "Substrate disturbance" #13 Pathway mismatch between POE diagrams
         
+            # Placement of materials in water stressors
+            "Turbines/water intakes" # 14
+            "Smothering of bed/sea floor" # 15
+            "Barrier (no fill)" #16
+            "Change in channel morphology or shoreline morphology" # 17
+            "Infilling (partial or complete)" # 18
+            "See water level/flow modification pathway"
+
+            # Removal of Materials (including aquatic vegetation) from Water stressors
+            "Change or loss of habitat structure and cover" # 19
+            "Stranding" # 20
+            "Entrainment of fish" #21
+            "Substrate disturbance" #13
+            "Change in channel morphology or shoreline morphology" # 17
+            "Decrease in food supply" # 18
+            "Decrease in primary productivity" # 19 (see 4.1)
+
+            # Water level/flow modification stressors
+            "Scouring of the channel bed and bank/shoreline erosion" # 20
+            "Altered sediment supply" # 21
+            "Altered migration patterns (avoidance behaviour) and access to habitat" # 22
+            "Displacement or standing of fish" # 23
+            "Altered water temperature" # 24
+            "Change or loss of wetted area" # 25
+            "Change or loss of habitat structure and cover" # 26
+        ]
+
         for stressor in stressors:
             self.graph.add_node(stressor, node_type="stressor")
             self.graph.add_edge("Use of Machinery on Land / Alteration of Riparian Vegetation", stressor)
@@ -63,11 +89,11 @@ class PathwaysOfEffectsAnalysis:
         # 2. Altered groundwater flows to surface waters
         self.add_effect("Altered groundwater flows to surface waters", "Decrease in baseflow") # 2.1
         #   2.1 Decrease in baseflow
-        self.add_effect("Decrease in baseflow*", "Altered water quantity") # Effect end point
-        self.add_effect("Decrease in baseflow*", "Decrease in food supply") # Effect end point
-        self.add_effect("Decrease in baseflow*", "Altered water temperature") # Effect end point
-        self.add_effect("Decrease in baseflow*", "Decrease in habitat access") # 2.1.1
-        self.add_effect("Decrease in baseflow*", "Change or loss of wetted area") # Pressure End Point
+        self.add_effect("Decrease in baseflow", "Altered water quantity") # Effect end point
+        self.add_effect("Decrease in baseflow", "Decrease in food supply") # Effect end point
+        self.add_effect("Decrease in baseflow", "Altered water temperature") # Effect end point
+        self.add_effect("Decrease in baseflow", "Decrease in habitat access") # 2.1.1
+        self.add_effect("Decrease in baseflow", "Change or loss of wetted area") # Pressure End Point
         #       2.1.1 Decrease in habitat access
         self.add_effect("Decrease in habitat access", "Change or loss of fish passage") # Pressure End Point
 
@@ -127,6 +153,15 @@ class PathwaysOfEffectsAnalysis:
         self.add_effect("Loss of interstatial space", "Change or loss of habitat structure and cover") # Pressure end point
         #       12.1.3 Loss of interstatial space
         self.add_effect("Loss of interstatial space", "Decrease in food supply") # Effect end point
+
+        # 13. Substrate disturbance
+        #   13.1 Resuspension of contaminants
+        self.add_effect("Resuspension of contaminants", "Decrease in water quality") # 6.1.2.1
+        #   13.2 Resuspension of sediment
+        #       13.2.1 Resuspension of sediment
+        self.add_effect("Resuspension of sediment", "Decrease in water quality") # 6.1.2.1
+        #       13.2.2 Resuspension of sediment
+        self.add_effect("Resuspension of sediment", "Sedimentation of fish habitat") # Pressure end point
 
         # Terminal effect nodes (endpoints)
         endpoints = [
