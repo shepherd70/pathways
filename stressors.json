@@ -1,0 +1,500 @@
+{
+  "Use of Machinery on Land / Alteration of Riparian Vegetation": [
+    "Increased input of woody material",
+    "Altered groundwater flows to surface waters",
+    "Decrease in shade",
+    "Altered external nutrients/energy inputs",
+    "Decrease of aquatic organic structure",
+    "Bank and slope instability and exposed soils",
+    "Alteration of slopes and banks",
+    "Alteration of land drainage patterns",
+    "Introduction of oil, grease, fuel, pesticides, and other deleterious substances"
+  ],
+  "Increased input of woody material": [
+    "See Placement of Materials In Water Pathway"
+  ],
+  "Altered groundwater flows to surface waters": [
+    "Decrease in baseflow"
+  ],
+  "Decrease in baseflow": [
+    "Change or loss of wetted area",
+    "Altered water quantity",
+    "Altered food supply",
+    "Decrease in habitat access",
+    "Altered water temperature"
+  ],
+  "Altered water quantity": [
+    "Change or loss of wetted area",
+    "Change or loss of fish passage",
+    "Change or loss of habitat structure and cover"
+  ],
+  "Altered food supply": [
+    "Potential direct or indirect impairment of the habitat capacity to support one or more life processes"
+  ],
+  "Decrease in habitat access": [
+    "Change or loss of fish passage"
+  ],
+  "Change or loss of fish passage": [
+    "Potential direct or indirect impairment of the habitat capacity to support one or more life processes"
+  ],
+  "Change or loss of wetted area": [
+    "Potential direct or indirect impairment of the habitat capacity to support one or more life processes"
+  ],
+  "Decrease in shade": [
+    "Altered water temperature"
+  ],
+  "Altered water temperature": [
+    "Potential direct or indirect impairment of the habitat capacity to support one or more life processes",
+    "Decrease in water quality",
+    "Altered food supply"
+  ],
+  "Altered external nutrients/energy inputs": [
+    "Altered primary productivity"
+  ],
+  "Altered primary productivity": [
+    "Altered food supply",
+    "Potential direct or indirect impairment of the habitat capacity to support one or more life processes"
+  ],
+  "Decrease of aquatic organic structure": [
+    "Altered food supply"
+  ],
+  "Bank and slope instability and exposed soils": [
+    "Increase in erosion and runoff"
+  ],
+  "Increase in erosion and runoff": [
+    "Deposit of deleterious substances/sediment"
+  ],
+  "Deposit of deleterious substances/sediment": [
+    "Sedimentation of fish habitat",
+    "Decrease in water quality",
+    "Contamination of fish habitat"
+  ],
+  "Sedimentation of fish habitat": [
+    "Change or loss of habitat structure and cover"
+  ],
+  "Decrease in water quality": [
+    "Sedimentation of fish habitat",
+    "Change or loss of habitat structure and cover"
+  ],
+  "Change or loss of habitat structure and cover": [],
+  "Alteration of slopes and banks": [
+    "Bank and slope instability and exposed soils"
+  ],
+  "Alteration of land drainage patterns": [
+    "Altered water quantity"
+  ],
+  "Introduction of oil, grease, fuel, pesticides, and other deleterious substances": [
+    "Deposit of deleterious substances/sediment",
+    "Altered water temperature"
+  ],
+  "See Placement of Materials in Water Pathway": [
+    "Use of Machinery on Land / Alteration of Riparian Vegetation"
+  ],
+  "See Water Level/Flow Modification Pathway": [
+    "Change or loss of habitat structure and cover",
+    "Change or loss of wetted area",
+    "Change or loss of fish passage"
+  ],
+
+  "Use of Machinery in Water": [
+    "Trampling of less motile species and life stages",
+    "Trampling of aquatic vegetation",
+    "Substrate compaction",
+    "Introduction of oil, grease, fuel, and other deleterious substances",
+    "Substrate disturbance",
+    "See Introduction of Underwater Noise Pathway"
+  ],
+  "Trampling of less motile species and life stages": [
+    "Sublethal effects and/or mortality"
+  ],
+  "Trampling of aquatic vegetation": [
+    "Change or loss of habitat structure and cover"
+  ],
+  "Substrate compaction": [
+    "Loss of interstitial space"
+  ],
+  "Loss of interstitial space": [
+    "Altered food supply"
+  ],
+  "Introduction of oil, grease, fuel, and other deleterious substances": [
+    "Resuspension of contaminants"
+  ],
+  "Resuspension of contaminants": [
+    "Decrease in water quality"
+  ],
+  "Substrate disturbance": [
+    "Resuspension of sediment"
+  ],
+  "Resuspension of sediment": [
+    "Deposit of deleterious substances/sediment"
+  ],
+  "Contamination of fish habitat": [],
+  "Sublethal effects and/or mortality": [],
+
+  "Placement of Materials in Water": [
+    "Turbines/water intakes",
+    "Smothering of bed/sea floor",
+    "Barrier (no fill)",
+    "Change in channel morphology or shoreline morphometry",
+    "Infilling (partial or complete)",
+    "See Water Level/Flow Modification Pathway"
+  ],
+  "Turbines/water intakes": [
+    "Entrainment/impingement"
+  ],
+  "Smothering of bed/sea floor": [
+    "Loss of substrate"
+  ],
+  "Loss of substrate": [
+    "Altered food supply"
+  ],
+  "Barrier (no fill)": [
+    "Change or loss of habitat structure and cover",
+    "Change or loss of fish passage"
+  ],
+  "Change in channel morphology or shoreline morphometry": [
+    "Constriction or expansion of flow/coastal currents"
+  ],
+  "Infilling (partial or complete)": [
+    "Decrease in water quality"
+  ],
+  "Constriction or expansion of flow/coastal currents": [
+    "Decrease in water quality"
+  ],
+  "Decrease in water quality": [
+    "Altered food supply",
+    "Sedimentation of fish habitat"
+  ],
+  "Entrainment/impingement": [
+    "Sublethal effect and/or mortality"
+  ],
+  "Change or loss of habitat structure and cover": [],
+  "Sedimentation of fish habitat": [],
+  "Sublethal effect and/or mortality": [],
+  "See Water Level/Flow Modification Pathway": [],
+
+  "Removal of Materials (including aquatic vegetation) from Water": [
+    "Stranding",
+    "Entrainment of fish",
+    "Substrate disturbance",
+    "Change in channel morphology or shoreline morphometry",
+    "See Water Level / Flow Modification Pathway",
+    "Decrease in primary productivity"
+  ],
+  "Stranding": [
+    "Change or loss of habitat structure and cover"
+  ],
+  "Entrainment of fish": [
+    "Sublethal effects and/or mortality"
+  ],
+  "Substrate disturbance": [
+    "Resuspension of contaminants",
+    "Resuspension of sediment"
+  ],
+  "Resuspension of contaminants": [
+    "Decrease in water quality"
+  ],
+  "Decrease in water quality": [
+    "Altered food supply"
+  ],
+  "Resuspension of sediment": [
+    "Deposit of deleterious substances/sediment"
+  ],
+  "Deposit of deleterious substances/sediment": [
+    "Contamination of fish habitat"
+  ],
+  "Contamination of fish habitat": [
+    "Altered food supply",
+    "Change or loss of fish passage",
+    "Sedimentation of fish habitat",
+    "Change or loss of wetted area"
+  ],
+  "Change in channel morphology or shoreline morphometry": [
+    "Constriction or expansion of flow/coastal currents"
+  ],
+  "Constriction or expansion of flow/coastal currents": [
+    "Altered food supply"
+  ],
+  "Change or loss of habitat structure and cover": [
+    "Sublethal effects and/or mortality"
+  ],
+  "Sedimentation of fish habitat": [
+    "Potential direct or indirect impairment of the habitat's capacity to support one or more life processes of fish (spawning, breeding, rearing, nursery, feeding, migration, refuge) resulting in sublethal or lethal effects"
+  ],
+  "Decrease in primary productivity": [
+    "Altered food supply"
+  ],
+  "See Water Level / Flow Modification Pathway": [],
+
+  "Water Level / Flow Modification": [
+    "Scouring of the channel bed and bank/shoreline erosion",
+    "Decrease in channel stability",
+    "Altered sediment supply",
+    "Altered migration patterns (avoidance behaviour) and access to habitat",
+    "Displacement or stranding of fish",
+    "Altered water temperature"
+  ],
+  "Scouring of the channel bed and bank/shoreline erosion": [
+    "Alteration of substrate composition"
+  ],
+  "Alteration of substrate composition": [
+    "Altered food supply",
+    "Sedimentation of fish habitat"
+  ],
+  "Decrease in channel stability": [
+    "Alteration of substrate composition"
+  ],
+  "Altered sediment supply": [
+    "Change in channel morphology or shoreline morphology"
+  ],
+  "Change in channel morphology or shoreline morphology": [
+    "Altered food supply",
+    "Sedimentation of fish habitat",
+    "Change or loss of habitat structure and cover",
+    "Change or loss of fish passage"
+  ],
+  "Sedimentation of fish habitat": [
+    "Change or loss of habitat structure and cover"
+  ],
+  "Change or loss of habitat structure and cover": [
+    "Potential direct or indirect impairment of the habitat's capacity to support one or more life processes of fish (spawning, breeding, rearing, nursery, feeding, migration, refuge) resulting in sublethal or lethal effects"
+  ],
+  "Altered migration patterns (avoidance behaviour) and access to habitat": [
+    "Change or loss of fish passage"
+  ],
+  "Displacement or stranding of fish": [
+    "Change or loss of wetted area"
+  ],
+  "Decrease in water quality": [
+    "Change or loss of habitat structure and cover"
+  ],
+  "Potential direct or indirect impairment of the habitat's capacity to support one or more life processes of fish (spawning, breeding, rearing, nursery, feeding, migration, refuge) resulting in sublethal or lethal effects": [
+    "Sublethal effects and/or mortality"
+  ],
+  "Sublethal effects and/or mortality": [],
+
+  "Water Diversion": [
+    "See Use of Machinery in Water Pathway",
+    "See Removal of Materials and Aquatic Vegetation from Water Pathway",
+    "See Placement of Materials in Water Pathway",
+    "Increased species interbasin transfer/risk of invasives",
+    "Water level/flow modification (change in hydraulics) including impoundments",
+    "See Use of Machinery on Land / Alteration of Riparian Vegetation Pathway"
+  ],
+  "Increased species interbasin transfer/risk of invasives": [
+    "Altered water temperature"
+  ],
+  "Water level/flow modification (change in hydraulics) including impoundments": [
+    "Scouring of the channel bed and bank/shoreline erosion",
+    "Decrease in channel stability",
+    "Altered sediment supply",
+    "Altered migration patterns (avoidance behaviour) and access to habitat",
+    "Displacement or stranding of fish",
+    "Altered water temperature"
+  ],
+  "Scouring of the channel bed and bank/shoreline erosion": [
+    "Alteration of substrate composition"
+  ],
+  "Decrease in channel stability": [
+    "Alteration of substrate composition"
+  ],
+  "Alteration of substrate composition": [
+    "Altered food supply",
+    "Sedimentation of fish habitat"
+  ],
+  "Sedimentation of fish habitat": [
+    "Change or loss of habitat structure and cover"
+  ],
+  "Altered sediment supply": [
+    "Change in channel morphology or shoreline morphometry"
+  ],
+  "Change in channel morphology or shoreline morphometry": [
+    "Sedimentation of fish habitat",
+    "Change or loss of habitat structure and cover",
+    "Change or loss of fish passage"
+  ],
+  "Altered migration patterns (avoidance behaviour) and access to habitat": [
+    "Change or loss of fish passage"
+  ],
+  "Displacement or stranding of fish": [
+    "Change or loss of wetted area"
+  ],
+  "Decrease in water quality": [
+    "Change or loss of habitat structure and cover"
+  ],
+  "Change or loss of habitat structure and cover": [
+    "Potential direct or indirect impairment of the habitat's capacity to support one or more life processes of fish (spawning, breeding, rearing, nursery, feeding, migration, refuge) resulting in sublethal or lethal effects",
+    "Sublethal effects and/or mortality"
+  ],
+  "Potential direct or indirect impairment of the habitat's capacity to support one or more life processes of fish (spawning, breeding, rearing, nursery, feeding, migration, refuge) resulting in sublethal or lethal effects": [
+    "Sublethal effects and/or mortality"
+  ],
+  "Sublethal effects and/or mortality": [],
+  "See Use of Machinery in Water Pathway": [],
+  "See Removal of Materials and Aquatic Vegetation from Water Pathway": [],
+  "See Placement of Materials in Water Pathway": [],
+  "See Use of Machinery on Land / Alteration of Riparian Vegetation Pathway": [],
+
+  "Dewatering": [
+    "Entrainment/impingement",
+    "Alteration of groundwater flows to surface waters",
+    "Substrate disturbance",
+    "Water level/flow modification (change in hydraulics) including impoundments",
+    "Altered migration patterns (avoidance behaviour) and access to habitat",
+    "Displacement or stranding of fish",
+    "Altered water temperature"
+  ],
+  "Entrainment/impingement": [
+    "Sublethal effects and/or mortality"
+  ],
+  "Alteration of groundwater flows to surface waters": [
+    "Decrease in baseflow"
+  ],
+  "Decrease in water quality": [
+    "Change or loss of habitat structure and cover"
+  ],
+  "Substrate disturbance": [
+    "Resuspension of sediment"
+  ],
+  "Resuspension of sediment": [
+    "Change or loss of habitat structure and cover",
+    "Sedimentation of fish habitat"
+  ],
+  "Change or loss of habitat structure and cover": [
+    "Potential direct or indirect impairment of the habitat's capacity to support one or more life processes of fish (spawning, breeding, rearing, nursery, feeding, migration, refuge) resulting in sublethal or lethal effects"
+  ],
+  "Sedimentation of fish habitat": [
+    "Change or loss of habitat structure and cover"
+  ],
+  "Water level/flow modification (change in hydraulics) including impoundments": [
+    "Scouring of the channel bed and bank/shoreline erosion",
+    "Decrease in channel stability",
+    "Altered sediment supply"
+  ],
+  "Scouring of the channel bed and bank/shoreline erosion": [
+    "Alteration of substrate composition"
+  ],
+  "Decrease in channel stability": [
+    "Alteration of substrate composition"
+  ],
+  "Alteration of substrate composition": [
+    "Altered food supply",
+    "Sedimentation of fish habitat"
+  ],
+  "Altered sediment supply": [
+    "Change in channel morphology or shoreline morphometry"
+  ],
+  "Change in channel morphology or shoreline morphometry": [
+    "Sedimentation of fish habitat",
+    "Change or loss of habitat structure and cover"
+  ],
+  "Altered migration patterns (avoidance behaviour) and access to habitat": [
+    "Change or loss of fish passage"
+  ],
+  "Displacement or stranding of fish": [
+    "Sublethal effects and/or mortality",
+    "Change or loss of wetted area"
+  ],
+  "Potential direct or indirect impairment of the habitat's capacity to support one or more life processes of fish (spawning, breeding, rearing, nursery, feeding, migration, refuge) resulting in sublethal or lethal effects": [
+    "Sublethal effects and/or mortality"
+  ],
+  "Sublethal effects and/or mortality": [],
+
+  "Detonation in or Near Water": [
+    "See Use of Machinery on Land / Alteration of Riparian Vegetation Pathway",
+    "See Use of Machinery in Water Pathway",
+    "See Removal of Materials and Aquatic Vegetation from Water Pathway",
+    "See Placement of Materials in Water Pathway",
+    "Altered migration patterns (avoidance behaviour) and access to habitat",
+    "Instantaneous change in pressure",
+    "High velocity water and solid particle movement",
+    "Substrate disturbance",
+    "Blast residue",
+    "Impulsive sound"
+  ],
+  "Altered migration patterns (avoidance behaviour) and access to habitat": [
+    "Sublethal effects and/or mortality"
+  ],
+  "Instantaneous change in pressure": [
+    "Physical injury and/or stress to fish"
+  ],
+  "High velocity water and solid particle movement": [
+    "Physical injury and/or stress to fish",
+    "Change or loss of habitat structure and cover"
+  ],
+  "Substrate disturbance": [
+    "Resuspension of sediment"
+  ],
+  "Resuspension of sediment": [
+    "Sedimentation of fish habitat"
+  ],
+  "Sedimentation of fish habitat": [
+    "Change or loss of habitat structure and cover"
+  ],
+  "Blast residue": [
+    "Decrease in water quality"
+  ],
+  "Decrease in water quality": [
+    "Deposit of deleterious substances"
+  ],
+  "Deposit of deleterious substances": [
+    "Altered migration patterns (avoidance behaviour) and access to habitat"
+  ],
+  "Impulsive sound": [
+    "Acoustic masking",
+    "Physical injury and/or stress to fish"
+  ],
+  "Acoustic masking": [
+    "Impaired communication and ability to navigate"
+  ],
+  "Impaired communication and ability to navigate": [
+    "Altered migration patterns (avoidance behaviour) and access to habitat"
+  ],
+  "Physical injury and/or stress to fish": [
+    "Sublethal effects and/or mortality"
+  ],
+  "Change or loss of habitat structure and cover": [],
+  "Sublethal effects and/or mortality": [],
+  "See Use of Machinery on Land / Alteration of Riparian Vegetation Pathway": [],
+  "See Use of Machinery in Water Pathway": [],
+  "See Removal of Materials and Aquatic Vegetation from Water Pathway": [],
+  "See Placement of Materials in Water Pathway": [],
+
+  "Introduction of Underwater Noise": [
+    "Continuous sound",
+    "Impulsive sound",
+    "See Use of Machinery in Water Pathway",
+    "See Removal of Materials and Aquatic Vegetation from Water Pathway",
+    "See Placement of Materials in Water Pathway"
+  ],
+  "Continuous sound": [
+    "Physical injury and/or stress to fish",
+    "Behavioural changes",
+    "Acoustic masking"
+  ],
+  "Impulsive sound": [
+    "Physical injury and/or stress to fish",
+    "Acoustic masking"
+  ],
+  "Physical injury and/or stress to fish": [
+    "Sublethal effects and/or mortality"
+  ],
+  "Behavioural changes": [
+    "Altered migration patterns (avoidance behaviour) and access to habitat"
+  ],
+  "Acoustic masking": [
+    "Impaired communication and ability to navigate"
+  ],
+  "Altered migration patterns (avoidance behaviour) and access to habitat": [
+    "Sublethal effects and/or mortality"
+  ],
+  "Impaired communication and ability to navigate": [
+    "Sublethal effects and/or mortality"
+  ],
+  "Sublethal effects and/or mortality": [],
+  "See Use of Machinery in Water Pathway": [],
+  "See Removal of Materials and Aquatic Vegetation from Water Pathway": [],
+  "See Placement of Materials in Water Pathway": []
+}
+
+
